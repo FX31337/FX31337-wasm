@@ -59,7 +59,7 @@ export class Tester {
    *
    * @param tickProvider A TickProvider indicator instance to feed.
    */
-  public static FeedTickProvider(tickProvider: Indi_TickProvider): void {}
+  public static FeedTickProvider(tickProvider: Indi_TickProvider, numTicks: number = 10000): void {}
 
   /**
    * Processes all remaining ticks in the system.

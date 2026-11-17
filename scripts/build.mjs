@@ -3,7 +3,7 @@
  *
  * On Windows      : delegates to 'wsl bash' so emsdk runs inside WSL.
  * On CI (EMSDK set): emcc is already in PATH via setup-emsdk action; just runs make.
- * On Linux/macOS  : sources emsdk_env.sh from $HOME/emsdk, then runs make.
+ * On Linux/macOS  : sources emsdk_env.sh from $HOME/emsdk or /opt/emsdk, then runs make.
  *
  * After compilation the generated .obj/.wasm/.js artifacts are moved
  * from src/ to dist/ (replacing the old 'postbuild' npm hook).
@@ -33,7 +33,7 @@ function bash(cmd) {
 // in PATH — no need to source emsdk_env.sh again.
 const makeCmd = process.env.EMSDK
   ? 'make -C src'
-  : 'source ${HOME}/emsdk/emsdk_env.sh && make -C src';
+  : 'if [ -r "${HOME}/emsdk/emsdk_env.sh" ]; then source "${HOME}/emsdk/emsdk_env.sh"; elif [ -r /opt/emsdk/emsdk_env.sh ]; then source /opt/emsdk/emsdk_env.sh; else echo "Emscripten SDK not found in $HOME/emsdk or /opt/emsdk" >&2; exit 1; fi && make -C src';
 bash(makeCmd);
 
 // Move artifacts to dist/

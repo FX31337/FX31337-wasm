@@ -1,4 +1,4 @@
-CC=emcc
+CC=em++
 CPPFLAGS=-g3 -O0 -std=c++17
 CWD=$(abspath $(lastword $(MAKEFILE_LIST)))
 CXX=gcc

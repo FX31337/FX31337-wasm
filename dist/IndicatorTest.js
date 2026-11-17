@@ -7334,6 +7334,8 @@ var wasmImports = {
   /** @export */
   invoke_vijii,
   /** @export */
+  invoke_vijiii,
+  /** @export */
   proc_exit: _proc_exit
 };
 
@@ -7850,6 +7852,17 @@ function invoke_did(index,a1,a2) {
   var sp = stackSave();
   try {
     return getWasmTableEntry(index)(a1,a2);
+  } catch(e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_vijiii(index,a1,a2,a3,a4,a5) {
+  var sp = stackSave();
+  try {
+    getWasmTableEntry(index)(a1,a2,a3,a4,a5);
   } catch(e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
