@@ -31,6 +31,14 @@ export class Tester {
   public static Add(indicator: IndicatorData): void {}
 
   /**
+   * Checks whether `dataSource` may be used as a data source of `indicator`.
+   *
+   * @param indicator The indicator that would consume the data.
+   * @param dataSource The candidate parent indicator.
+   */
+  public static OnCheckIfSuitableDataSource(indicator: IndicatorData, dataSource: IndicatorData): boolean { return false; }
+
+  /**
    * Adds an indicator using the default candle and tick indicators for the given symbol/timeframe.
    *
    * Under Emscripten, the default tick indicator is TickProvider. After calling this method,
