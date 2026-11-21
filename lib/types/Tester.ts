@@ -35,8 +35,9 @@ export class Tester {
    *
    * @param indicator The indicator that would consume the data.
    * @param dataSource The candidate parent indicator.
+   * @param valueIndex Value of the parent to read instead of an applied price, or -1 to keep the indicator's own.
    */
-  public static OnCheckIfSuitableDataSource(indicator: IndicatorData, dataSource: IndicatorData): boolean { return false; }
+  public static OnCheckIfSuitableDataSource(indicator: IndicatorData, dataSource: IndicatorData, valueIndex: number): boolean { return false; }
 
   /**
    * Adds an indicator using the default candle and tick indicators for the given symbol/timeframe.

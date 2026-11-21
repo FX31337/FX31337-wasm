@@ -7,6 +7,8 @@ import { ENUM_IDATA_VALUE_RANGE } from './enums/ENUM_IDATA_VALUE_RANGE';
 export class TesterIndicatorInfo extends EmStruct {
   /** Name of the indicator. */
   name: string = '';
+  /** Unique identifier assigned by the front-end, or empty when not set. */
+  uid: string = '';
   /** Index of the indicator in the Platform. */
   index: number = 0;
   /** Number of values calculated for this indicator. */
