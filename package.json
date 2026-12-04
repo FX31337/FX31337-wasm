@@ -45,7 +45,11 @@
     "clean": "node scripts/clean.mjs",
     "rebuild": "npm run clean && npm run build",
     "start": "cd dist && http-server",
-    "test": "tsx tests/js/IndicatorTest.ts"
+    "test": "node scripts/test.mjs",
+    "test:data": "node scripts/generateTestData.mjs",
+    "test:js": "tsx tests/js/IndicatorTest.ts",
+    "verify:bars": "node scripts/verifyBarsPrompts.mjs",
+    "verify:bars:thoughts": "node scripts/verifyBarsPrompts.mjs --json .verify-bars-report.json && node scripts/generateFinalThoughts.mjs .verify-bars-report.json"
   },
   "keywords": [
     "EA31337",
