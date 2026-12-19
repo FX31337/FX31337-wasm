@@ -46,6 +46,7 @@
     "rebuild": "npm run clean && npm run build",
     "start": "cd dist && http-server",
     "test": "node scripts/test.mjs",
+    "gen:strategies": "node scripts/generateStrategyBindings.mjs",
     "test:data": "node scripts/generateTestData.mjs",
     "test:js": "tsx tests/js/IndicatorTest.ts",
     "verify:bars": "node scripts/verifyBarsPrompts.mjs",
