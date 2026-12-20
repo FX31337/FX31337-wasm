@@ -18,35 +18,39 @@
     "@babel/preset-env": "^7.20.2",
     "@babel/preset-flow": "^7.18.6",
     "@rollup/plugin-alias": "^4.0.3",
+    "@rollup/plugin-typescript": "^11.1.6",
+    "@types/asciichart": "^1.5.8",
+    "@types/node": "^25.9.1",
     "babelrc-rollup": "^3.0.0",
+    "chartjs-node-canvas": "^5.0.0",
     "http-server": "^14.1.1",
     "rollup": "^3.19.1",
-    "rollup-plugin-babel": "^4.4.0",
     "rollup-plugin-node-resolve": "^5.2.0",
-    "rollup-plugin-typescript": "^1.0.1",
     "tslib": "^2.5.0",
-    "typescript": "^4.9.5"
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.5"
   },
   "files": [
-    "index.js",
-    "dist"
+    "dist",
+    "lib"
   ],
   "homepage": "https://github.com/FX31337/FX31337-wasm#readme",
-  "main": "index.js",
-  "module": "index.js",
   "name": "fx31337-wasm",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/FX31337/FX31337-wasm.git"
   },
   "scripts": {
-    "build": "make -C src",
-    "build-lib": "./node_modules/.bin/rollup -c",
-    "clean": "make -C src clean",
-    "postbuild": "find src \\( -name '*.obj' -o -name '*.wasm' -o -name '*.js' \\) -type f -exec mv -v {} dist/ \\;",
-    "rebuild": "npm run clean; npm run build",
-    "start": "cd dist; http-server",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node scripts/build.mjs",
+    "clean": "node scripts/clean.mjs",
+    "rebuild": "npm run clean && npm run build",
+    "start": "cd dist && http-server",
+    "test": "node scripts/test.mjs",
+    "gen:strategies": "node scripts/generateStrategyBindings.mjs",
+    "test:data": "node scripts/generateTestData.mjs",
+    "test:js": "tsx tests/js/IndicatorTest.ts",
+    "verify:bars": "node scripts/verifyBarsPrompts.mjs",
+    "verify:bars:thoughts": "node scripts/verifyBarsPrompts.mjs --json .verify-bars-report.json && node scripts/generateFinalThoughts.mjs .verify-bars-report.json"
   },
   "keywords": [
     "EA31337",
@@ -55,8 +59,9 @@
     "trading"
   ],
   "license": "GPL-3.0-or-later",
-  "version": "0.1.36",
+  "version": "0.5.0",
   "dependencies": {
+    "asciichart": "^1.5.25",
     "core-js": "^3.29.1"
   }
 }

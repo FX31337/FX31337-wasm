@@ -29,3 +29,10 @@ node_modules/
 *.sln
 *.vcxproj*
 /src/out
+x64
+
+# Ignores temporary directory used by the C++ test runner.
+/.test-build
+
+# Ignores the report written by `npm run verify:bars:thoughts`.
+/.verify-bars-report.json
